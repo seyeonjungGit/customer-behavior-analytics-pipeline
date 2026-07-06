@@ -38,7 +38,7 @@
 
 ![System Architecture](docs/images/architecture.svg)
 
-*(FigJam으로 생성됨 — [원본 파일에서 직접 수정하기](https://www.figma.com/board/JJx7w7u8traqpRSxfzxTjd))*
+*(FigJam으로 생성됨 — [원본 파일](https://www.figma.com/board/JJx7w7u8traqpRSxfzxTjd))*
 
 CSV를 Embulk가 MySQL(Docker)에 적재하고, Digdag(`data_pipeline.dig` → `additional_insight_mart.dig`)가 DDL·Transform·Mart SQL 실행을 오케스트레이션합니다. MySQL과 Superset은 같은 Docker network(`infra_network`)로 연결되어 있고, Superset이 `customers`/`pageviews`/`mart_additional_insight`를 읽어 대시보드를 구성합니다.
 
