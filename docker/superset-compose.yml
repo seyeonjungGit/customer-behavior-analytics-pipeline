@@ -1,0 +1,23 @@
+services:
+  superset:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: superset-light
+    ports:
+      - "8088:8088"
+    env_file:
+      - .env
+    volumes:
+      - superset_home:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+    command: superset run -h 0.0.0.0 -p 8088
+    networks:
+      - infra_network
+
+volumes:
+  superset_home:
+
+networks:
+  infra_network:
+    external: true

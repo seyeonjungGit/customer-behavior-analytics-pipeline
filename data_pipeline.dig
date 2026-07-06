@@ -1,0 +1,44 @@
+timezone: Asia/Seoul
+
++start:
+  sh>: echo "Start data_pipeline workflow"
+
++ddl:
+  +create_customers_tmp:
+    sh>: docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/01_ddl/customers_tmp.sql
+
+  +create_pageviews_tmp:
+    sh>: docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/01_ddl/pageviews_tmp.sql
+
++cleanup:
+  sh>: docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/02_cleanup/truncate_tmp.sql
+
++ingest:
+  +customers_1:
+    sh>: embulk run embulk/customers_1.yml
+
+  +customers_2:
+    sh>: embulk run embulk/customers_2.yml
+
+  +pageviews_1:
+    sh>: embulk run embulk/pageviews_1.yml
+
+  +pageviews_2:
+    sh>: embulk run embulk/pageviews_2.yml
+
++transform:
+  +create_customers:
+    sh>: docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/03_transform/customers.sql
+
+  +create_pageviews:
+    sh>: docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/03_transform/pageviews.sql
+
++analysis:
+  +q1_windows_engineer:
+    sh>: echo "===== Q1 RESULT =====" && docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/04_analysis/q1_windows_engineer.sql
+
+  +q2_top10_gov:
+    sh>: echo "===== Q2 RESULT =====" && docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/04_analysis/q2_top10_gov_cte.sql
+
++done:
+  sh>: echo "data_pipeline workflow completed"

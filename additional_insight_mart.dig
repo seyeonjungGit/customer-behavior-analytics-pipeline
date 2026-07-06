@@ -1,0 +1,16 @@
+timezone: Asia/Seoul
+
++start:
+  sh>: echo "Start additional_insight_mart workflow"
+
++create_additional_insight_mart:
+  sh>: docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge < sql/05_mart/mart_additional_insight.sql
+
++verify_row_count:
+  sh>: echo "===== MART ROW COUNT =====" && docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge -e "SELECT COUNT(*) AS mart_row_cnt FROM mart_additional_insight;"
+
++preview_job_function_x_domain_category:
+  sh>: echo "===== JOB_FUNCTION x DOMAIN_CATEGORY PREVIEW =====" && docker exec -i data-solution-mysql mysql -uroot -proot data_solution_challenge -e "SELECT job_function, domain_category, COUNT(*) AS pageview_cnt FROM mart_additional_insight GROUP BY job_function, domain_category ORDER BY job_function, pageview_cnt DESC;"
+
++done:
+  sh>: echo "additional_insight_mart workflow completed"

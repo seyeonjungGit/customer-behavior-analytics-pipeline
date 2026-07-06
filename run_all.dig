@@ -1,0 +1,13 @@
+timezone: Asia/Seoul
+
++start:
+  sh>: echo "Start customer_behavior_analytics_pipeline (run_all)"
+
++base_pipeline:
+  call>: data_pipeline.dig
+
++insight_mart:
+  call>: additional_insight_mart.dig
+
++done:
+  sh>: echo "run_all workflow completed"
